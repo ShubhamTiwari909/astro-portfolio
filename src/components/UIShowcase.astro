@@ -1,5 +1,6 @@
 ---
 import { cn } from "@lib/utils";
+import LightLines from "./ui/light-lines";
 
 export interface Props {
   class?: string;
@@ -59,12 +60,23 @@ const uiElements = [
 <section
   id="ui-showcase"
   class={cn(
-    "py-20 bg-gradient-to-br from-gray-50 via-white to-blue-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900",
+    "relative min-h-screen",
     className,
   )}
   {...rest}
 >
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<LightLines
+client:load
+gradientFrom="#0f0f0f"
+gradientTo="#1a1a2e"
+lightColor="#4ade80"
+lineColor="#4ade80"
+linesOpacity={0.1}
+lightsOpacity={0.7}
+speedMultiplier={1.5}
+className="grid place-items-center"
+>
+  <div class="w-full mx-auto px-4 sm:px-6 lg:px-8 py-20">
     <div class="text-center mb-16">
       <h2 class="text-4xl md:text-5xl font-bold mb-4">
         <span
@@ -78,7 +90,7 @@ const uiElements = [
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
       {
         uiElements.map((element) => (
-          <div class="ui-showcase">
+          <div class="ui-showcase w-full md:min-w-90">
             <div class="group bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg transition-all duration-500 hover:shadow-2xl transform hover:-translate-y-2">
               <div class="relative h-64 overflow-hidden">
                 <div
@@ -138,6 +150,7 @@ const uiElements = [
       </a>
     </div>
   </div>
+</LightLines>
 </section>
 
 <script>
