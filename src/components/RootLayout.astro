@@ -1,0 +1,57 @@
+---
+import { ClientRouter } from "astro:transitions";
+import Navigation from "@components/Navigation.astro";
+import Footer from "@components/Footer.astro";
+
+import "@styles/globals.css";
+
+export type Props = {
+  title: string;
+  description: string;
+  pageSlug?: string;
+};
+
+const { title, description, pageSlug = "" }: Props = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="google-site-verification"
+      content="8FyyJHihUqrI6y0t-A9_eQdeV7Q2Yt6GxZkJ9yeSy4c"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta
+      name="keywords"
+      content="portfolio, developer, full-stack, web development, react, node.js, javascript"
+    />
+    <meta name="author" content="Shubham Tiwari" />
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content={`https://astro-portfolio-vert-one.vercel.app/${pageSlug}`}
+    />
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <ClientRouter />
+  </head>
+  <body class="antialiased bg-gray-50 dark:bg-gray-800">
+    <!-- Navigation -->
+    <Navigation />
+    <slot />
+    <!-- Footer -->
+    <Footer />
+  </body>
+</html>
