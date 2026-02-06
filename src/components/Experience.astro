@@ -1,5 +1,7 @@
 ---
 import { cn } from "@lib/utils";
+import GlowBorderCard from "./ui/glow-border-card";
+import LightLines from "./ui/light-lines";
 
 export interface Props {
   class?: string;
@@ -21,10 +23,21 @@ const keyInsights = [
 
 <section
   id="experience"
-  class={cn("py-20 bg-white dark:bg-gray-900", className)}
+  class={cn("relative min-h-screen", className)}
   {...rest}
 >
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<LightLines
+client:load
+gradientFrom="#0f0f0f"
+gradientTo="#1a1a2e"
+lightColor="#4ade80"
+lineColor="#4ade80"
+linesOpacity={0.1}
+lightsOpacity={0.7}
+speedMultiplier={1.5}
+className="grid place-items-center"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 h-full lg:px-8 py-20">
     <div class="text-center mb-16">
       <h2 class="text-4xl md:text-5xl font-bold mb-4">
         <span
@@ -43,16 +56,17 @@ const keyInsights = [
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
       {
         keyInsights.map((insight) => (
-          <div class="group relative bg-white dark:bg-slate-900 text-gray-700 dark:text-gray-300 rounded-xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-200 dark:border-slate-700 hover:border-violet-400 dark:hover:border-violet-500 overflow-hidden key-insight">
+          <GlowBorderCard colorPreset="ocean" className="w-full! md:w-100! md:h-60! group relative text-gray-700 dark:text-gray-300 p-6 transform hover:-translate-y-2 transition-all duration-300 overflow-hidden key-insight">
             <div class="absolute inset-0 bg-gradient-to-br from-violet-50 via-transparent to-blue-50 dark:from-violet-900/10 dark:via-transparent dark:to-blue-900/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
             <div class="relative z-10">
               <p class="leading-relaxed">{insight}</p>
             </div>
-          </div>
+          </GlowBorderCard>
         ))
       }
     </div>
   </div>
+</LightLines>
 </section>
 
 <script>

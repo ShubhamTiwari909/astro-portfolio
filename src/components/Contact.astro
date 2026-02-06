@@ -1,5 +1,7 @@
 ---
 import { cn } from "@lib/utils";
+import LightLines from "./ui/light-lines";
+import GlowBorderCard from "./ui/glow-border-card";
 
 export interface Props {
   class?: string;
@@ -42,12 +44,23 @@ const socialLinks = [
 <section
   id="contact"
   class={cn(
-    "py-20 bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900",
+    "relative min-h-screen",
     className,
   )}
   {...rest}
 >
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<LightLines 
+client:load
+gradientFrom="#0f0f0f"
+gradientTo="#1a1a2e"
+lightColor="#4ade80"
+lineColor="#4ade80"
+linesOpacity={0.1}
+lightsOpacity={0.7}
+speedMultiplier={1.5}
+className="grid place-items-center min-h-screen"
+> 
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
     <div class="text-center mb-16">
       <h2 class="text-4xl md:text-5xl font-bold mb-4">
         <span
@@ -63,9 +76,15 @@ const socialLinks = [
 
     <div class="max-w-4xl mx-auto">
       <!-- Contact Information -->
-      <div class="flex flex-col lg:flex-row gap-8">
+       
+      <div class="flex flex-col lg:flex-row justify-center items-center gap-8">
+        <GlowBorderCard
+        colorPreset="ocean"
+        gradientColors={['#ff0080', '#ff8c00', '#40e0d0', '#7b68ee', '#ff0080']}
+        animationDuration={3}
+      >
         <div
-          class="bg-white dark:bg-gray-800 rounded-xl p-8 shadow-lg flex-1 contact-info"
+          class="contact-info"
         >
           <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-6">
             Contact Information
@@ -161,9 +180,15 @@ const socialLinks = [
             </div>
           </div>
         </div>
+        </GlowBorderCard>
         <!-- Social Links -->
+        <GlowBorderCard
+        colorPreset="ocean"
+        gradientColors={['#ff0080', '#ff8c00', '#40e0d0', '#7b68ee', '#ff0080']}
+        animationDuration={3}
+      >
         <div
-          class="bg-white dark:bg-gray-800 rounded-xl p-8 shadow-lg flex-1 contact-social-links"
+          class="contact-social-links"
         >
           <h3
             class="text-2xl text-center font-semibold text-gray-900 dark:text-white mb-6"
@@ -186,9 +211,11 @@ const socialLinks = [
             }
           </div>
         </div>
+        </GlowBorderCard>
       </div>
     </div>
-  </div>
+  </div>  
+</LightLines>
 </section>
 
 <script>
