@@ -3,6 +3,8 @@ import { defineConfig } from 'astro/config';
 
 import tailwindcss from '@tailwindcss/vite';
 
+import vercel from '@astrojs/vercel';
+
 // https://astro.build/config
 export default defineConfig({
   integrations: [],
@@ -10,7 +12,10 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
+
   image: {
     domains: ['media2.dev.to'],
-  }
+  },
+
+  adapter: vercel()
 });

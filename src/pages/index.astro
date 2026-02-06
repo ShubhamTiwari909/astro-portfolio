@@ -1,4 +1,5 @@
 ---
+export const prerender = false;
 import Hero from "@components/Hero.astro";
 import About from "@components/About.astro";
 import Skills from "@components/Skills.astro";
@@ -15,6 +16,7 @@ import Blogs from "@components/Blogs.astro";
   title="Portfolio - Full Stack Developer"
   description="Portfolio of a passionate full-stack developer creating beautiful, functional, and user-friendly web experiences."
 >
+
   <!-- Hero Section -->
   <Hero />
 
@@ -37,5 +39,11 @@ import Blogs from "@components/Blogs.astro";
   <Contact />
 
   <!-- Blogs Section -->
-  <Blogs />
+  <Blogs server:defer>
+    <p class="text-4xl md:text-5xl font-bold mb-4 pt-40 text-center" slot="fallback">
+      <span class="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+       Loading Blogs...
+      </span>
+    </p>
+  </Blogs>
 </RootLayout>
