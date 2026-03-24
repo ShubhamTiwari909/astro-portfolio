@@ -1,6 +1,65 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;700;800&family=Inter:wght@300;400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+
+@theme {
+  --font-v2-headline: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-v2-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-v2-label: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --radius-v2-DEFAULT: 0.25rem;
+  --radius-v2-lg: 0.5rem;
+  --radius-v2-xl: 0.75rem;
+  --radius-v2-full: 9999px;
+  --color-v2-primary-fixed: #bdedd2;
+  --color-v2-tertiary: #c6c7c2;
+  --color-v2-surface-container-lowest: #00120a;
+  --color-v2-secondary-fixed-dim: #cdbff0;
+  --color-v2-secondary-fixed: #e8ddff;
+  --color-v2-tertiary-container: #292b28;
+  --color-v2-on-primary-fixed: #002113;
+  --color-v2-on-background: #cce9da;
+  --color-v2-primary-fixed-dim: #a2d1b7;
+  --color-v2-surface-container-high: #152f25;
+  --color-v2-surface-bright: #253e33;
+  --color-v2-on-error-container: #ffdad6;
+  --color-v2-surface-dim: #00170f;
+  --color-v2-surface: #00170f;
+  --color-v2-on-secondary-container: #bfb1e1;
+  --color-v2-surface-variant: #203a2f;
+  --color-v2-error: #ffb4ab;
+  --color-v2-surface-container: #0a241b;
+  --color-v2-secondary: #cdbff0;
+  --color-v2-inverse-primary: #3b6751;
+  --color-v2-error-container: #93000a;
+  --color-v2-surface-tint: #a2d1b7;
+  --color-v2-surface-container-highest: #203a2f;
+  --color-v2-on-surface-variant: #c1c8c2;
+  --color-v2-on-secondary: #342a51;
+  --color-v2-primary: #a2d1b7;
+  --color-v2-outline: #8b938c;
+  --color-v2-on-primary-fixed-variant: #234f3b;
+  --color-v2-on-secondary-fixed-variant: #4b4169;
+  --color-v2-on-tertiary: #2f312e;
+  --color-v2-on-error: #690005;
+  --color-v2-surface-container-low: #052017;
+  --color-v2-secondary-container: #4d436b;
+  --color-v2-on-secondary-fixed: #1f153b;
+  --color-v2-on-primary: #083825;
+  --color-v2-background: #00170f;
+  --color-v2-primary-container: #013220;
+  --color-v2-on-surface: #cce9da;
+  --color-v2-outline-variant: #414943;
+  --color-v2-tertiary-fixed: #e3e3de;
+  --color-v2-on-tertiary-fixed-variant: #454744;
+  --color-v2-on-tertiary-container: #91928e;
+  --color-v2-on-tertiary-fixed: #1a1c19;
+  --color-v2-tertiary-fixed-dim: #c6c7c2;
+  --color-v2-on-primary-container: #6f9c84;
+  --color-v2-inverse-surface: #cce9da;
+  --color-v2-inverse-on-surface: #1c352b;
+}
 
 @layer base {
   body {
@@ -187,4 +246,32 @@ html {
   body {
     @apply bg-background text-foreground;
   }
+  body.v2-page {
+    background-color: #00170f;
+    color: #cce9da;
+    font-family: var(--font-v2-body), ui-sans-serif, system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+}
+
+.material-symbols-outlined {
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 24;
+}
+
+.hero-gradient {
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(162, 209, 183, 0.08),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at bottom left,
+      rgba(205, 191, 240, 0.05),
+      transparent 40%
+    );
 }

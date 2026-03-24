@@ -3,67 +3,19 @@ import { cn } from "@lib/utils";
 import { Image } from "astro:assets";
 import defaultCoverImage from "@images/blog_thumbnail_image.jpg";
 import LightLines from "./ui/light-lines";
+import {
+  fetchDevToBlogs,
+  formatBlogDate,
+  type DevToBlog,
+} from "@lib/devto-blogs";
 
 export interface Props {
   class?: string;
 }
 
-type Blog = {
-  title: string;
-  description: string;
-  published_at: string;
-  url: string;
-  cover_image: string | null;
-  reading_time_minutes: number;
-  user: {
-    name: string;
-    profile_image_90: string | null;
-  };
-};
-
 const { class: className, ...rest } = Astro.props;
 
-let blogs: Blog[] = [];
-
-try {
-  const response = await fetch(
-    "https://dev.to/api/articles/me?page=1&per_page=6",
-    {
-      method: "GET",
-      headers: {
-        "api-key": import.meta.env.DEV_TO_API_KEY,
-      },
-    },
-  );
-
-  if (!response.ok) {
-    throw new Error(
-      `Failed to fetch blogs: ${response.status} ${response.statusText}`,
-    );
-  }
-
-  const data = await response.json();
-
-  if (!Array.isArray(data)) {
-    throw new Error("Expected array of blogs, but received: " + typeof data);
-  }
-  blogs = data;
-} catch (error) {
-  console.error("Error fetching blogs:", error);
-  blogs = [];
-}
-
-function formatDate(dateString: string): string {
-  const date = new Date(dateString);
-  if (isNaN(date.getTime())) {
-    return dateString;
-  }
-  return new Intl.DateTimeFormat("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  }).format(date);
-}
+const blogs: DevToBlog[] = await fetchDevToBlogs(import.meta.env.DEV_TO_API_KEY);
 ---
 <section
   id="blogs"
@@ -96,7 +48,7 @@ className="grid place-items-center"
     {
     blogs.length > 0 ? (
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-      {blogs.map((blog: Blog) => {
+      {blogs.map((blog: DevToBlog) => {
         return (
           <div class="blog">
             <article class="group bg-white dark:bg-gray-900 rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 flex flex-col">
@@ -143,7 +95,7 @@ className="grid place-items-center"
                     </p>
                     <div class="flex items-center gap-3 mt-1">
                       <span class="text-xs text-gray-500 dark:text-gray-400">
-                        {formatDate(blog.published_at)}
+                        {formatBlogDate(blog.published_at)}
                       </span>
                       <span class="text-xs text-gray-500 dark:text-gray-400">
                         • {blog.reading_time_minutes} min read

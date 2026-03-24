@@ -1,0 +1,87 @@
+---
+import { Image } from "astro:assets";
+import heroProfile from "@images/hero_profile.png";
+import { aboutContent, heroContent } from "@data/portfolio-site";
+---
+
+<section
+  class="relative min-h-screen flex flex-col justify-center px-8 hero-gradient"
+  id="home"
+>
+  <div
+    class="max-w-7xl mx-auto w-full grid md:grid-cols-2 gap-12 items-center"
+  >
+    <div class="space-y-8">
+      <div class="space-y-4">
+        <span
+          class="text-v2-secondary font-v2-headline tracking-widest uppercase text-sm font-bold"
+          >{heroContent.eyebrow}</span
+        >
+        <h1
+          class="text-4xl lg:text-7xl font-v2-headline font-extrabold tracking-tighter text-v2-on-surface leading-none"
+        >
+          {heroContent.titleLine1}
+          <br />
+          <span class="text-v2-primary italic">{heroContent.titleLine2Accent}</span>
+        </h1>
+        <p
+          class="text-xl text-v2-on-surface-variant max-w-lg leading-relaxed font-v2-body"
+        >
+          {heroContent.description}
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-6 items-center">
+        <a
+          class="bg-v2-primary text-v2-on-primary px-8 py-4 rounded-full font-v2-headline font-bold text-lg hover:bg-v2-primary-fixed-dim transition-all active:scale-95"
+          href={heroContent.primaryCta.href}>{heroContent.primaryCta.label}</a
+        >
+        <a
+          class="border border-v2-outline-variant hover:border-v2-primary text-v2-on-surface px-8 py-4 rounded-full font-v2-headline font-bold text-lg transition-all active:scale-95"
+          href={heroContent.secondaryCta.href}
+          download
+          >{heroContent.secondaryCta.label}</a
+        >
+      </div>
+      <div class="flex gap-6">
+        {
+          heroContent.socialLinks.map((link) => (
+            <a
+              class="text-v2-on-surface-variant hover:text-v2-primary transition-colors"
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={link.name}
+            >
+              <span class="material-symbols-outlined">{link.materialIcon}</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+    <div class="hidden md:block relative">
+      <div
+        class="aspect-square bg-v2-surface-container-high rounded-[2rem] overflow-hidden transform rotate-3 hover:rotate-0 transition-transform duration-700"
+      >
+        <Image
+          src={heroProfile}
+          alt="Shubham profile"
+          class="w-full h-full object-cover mix-blend-luminosity opacity-60 hover:opacity-100 transition-opacity"
+          width={640}
+          height={640}
+        />
+      </div>
+      <div
+        class="absolute -bottom-6 -left-6 p-6 bg-v2-surface-container-highest backdrop-blur-xl border border-v2-outline-variant/20 rounded-2xl shadow-2xl"
+      >
+        <div class="text-v2-primary font-v2-headline font-bold">
+          {aboutContent.statBadge.value}
+        </div>
+        <div
+          class="text-v2-on-surface-variant text-xs uppercase tracking-widest"
+        >
+          {aboutContent.statBadge.label}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,32 @@
+---
+import { experienceContent } from "@data/portfolio-site";
+
+const borderClass = (i: number) =>
+  i === 0 ? "border-v2-primary" : "border-v2-secondary";
+---
+
+<section class="py-24 bg-v2-surface-container-lowest" id="experience">
+  <div class="max-w-7xl mx-auto px-8">
+    <h2
+      class="text-4xl font-v2-headline font-bold text-v2-on-surface mb-16"
+    >
+      {experienceContent.sectionTitle}
+    </h2>
+    <div class="grid gap-8">
+      {
+        experienceContent.cards.map((card, i) => (
+          <div
+            class={`bg-v2-surface-container-low p-8 rounded-3xl flex flex-col md:flex-row gap-8 items-center md:items-start border-l-4 ${borderClass(i)}`}
+          >
+            <div>
+              <h4 class="text-xl font-v2-headline font-bold mb-2">
+                {card.title}
+              </h4>
+              <p class="text-v2-on-surface-variant">{card.description}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

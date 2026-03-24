@@ -1,0 +1,30 @@
+---
+export const prerender = false;
+
+import V2Document from "@components/v2/V2Document.astro";
+import V2TopNav from "@components/v2/V2TopNav.astro";
+import V2Hero from "@components/v2/V2Hero.astro";
+import V2About from "@components/v2/V2About.astro";
+import V2Skills from "@components/v2/V2Skills.astro";
+import V2Experience from "@components/v2/V2Experience.astro";
+import V2Projects from "@components/v2/V2Projects.astro";
+import V2UIShowcase from "@components/v2/V2UIShowcase.astro";
+import V2Blogs from "@components/v2/V2Blogs.astro";
+import V2Contact from "@components/v2/V2Contact.astro";
+import V2Footer from "@components/v2/V2Footer.astro";
+import V2BottomNav from "@components/v2/V2BottomNav.astro";
+---
+
+<V2Document>
+  <V2TopNav />
+  <V2Hero />
+  <V2About />
+  <V2Skills />
+  <V2Experience />
+  <V2Projects />
+  <V2UIShowcase />
+  <V2Blogs />
+  <V2Contact />
+  <V2Footer />
+  <V2BottomNav client:load />
+</V2Document>

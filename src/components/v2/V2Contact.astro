@@ -1,0 +1,60 @@
+---
+import { contactContent } from "@data/portfolio-site";
+---
+
+<section class="py-24" id="contact">
+  <div class="max-w-xl mx-auto px-8">
+    <div
+      class="bg-v2-surface-container rounded-[3rem] overflow-hidden"
+    >
+    
+      <div
+        class="bg-v2-surface-container-high p-8 md:p-16 flex flex-col justify-between"
+      >
+        <div class="space-y-6">
+          <h4 class="font-v2-headline font-bold text-xl">Contact</h4>
+          <p class="text-v2-on-surface-variant">
+            {contactContent.locationLine}
+            <br />
+            {contactContent.availabilityLine}
+          </p>
+          <div class="space-y-4 pt-4">
+            <a
+              class="flex items-center gap-4 text-v2-on-surface hover:text-v2-primary transition-colors"
+              href={`mailto:${contactContent.email}`}
+            >
+              <span class="material-symbols-outlined">mail</span>
+              <span>{contactContent.email}</span>
+            </a>
+          </div>
+        </div>
+        <div class="flex gap-8 pt-12">
+          <a
+            class="text-v2-on-surface-variant hover:text-v2-primary"
+            href={contactContent.socialLinks[0].href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={contactContent.socialLinks[0].name}
+            ><span class="material-symbols-outlined text-4xl">code</span></a
+          >
+          <a
+            class="text-v2-on-surface-variant hover:text-v2-secondary"
+            href={contactContent.socialLinks[2].href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={contactContent.socialLinks[2].name}
+            ><span class="material-symbols-outlined text-4xl">terminal</span></a
+          >
+          <a
+            class="text-v2-on-surface-variant hover:text-v2-primary-fixed"
+            href={contactContent.socialLinks[1].href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={contactContent.socialLinks[1].name}
+            ><span class="material-symbols-outlined text-4xl">account_circle</span></a
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

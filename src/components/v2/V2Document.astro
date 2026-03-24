@@ -1,0 +1,31 @@
+---
+import "@styles/globals.css";
+import { ClientRouter } from "astro:transitions";
+import { siteMeta } from "@data/portfolio-site";
+
+export type Props = {
+  title?: string;
+  description?: string;
+};
+
+const { title = siteMeta.pageTitle, description = siteMeta.pageDescription } =
+  Astro.props;
+---
+
+<!doctype html>
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <ClientRouter />
+  </head>
+  <body
+    class="v2-page selection:bg-v2-primary/30 selection:text-v2-primary-fixed antialiased pb-24 md:pb-0"
+  >
+    <slot />
+  </body>
+</html>

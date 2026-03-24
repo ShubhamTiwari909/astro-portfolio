@@ -24,6 +24,9 @@
       ],
       "@public/*": [
         "./public/*"
+      ],
+      "@data/*": [
+        "./src/data/*"
       ]
     },
     "jsx": "react-jsx",

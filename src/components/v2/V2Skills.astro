@@ -1,0 +1,57 @@
+---
+import { skillCategoriesV2 } from "@data/portfolio-site";
+
+const barClass = (accent: "primary" | "secondary" | "on-surface") => {
+  if (accent === "primary") return "bg-v2-primary";
+  if (accent === "secondary") return "bg-v2-secondary";
+  return "bg-v2-on-surface";
+};
+
+const iconWrapClass = (accent: "primary" | "secondary" | "on-surface") => {
+  if (accent === "primary") return "bg-v2-primary/10 text-v2-primary";
+  if (accent === "secondary") return "bg-v2-secondary/10 text-v2-secondary";
+  return "bg-v2-on-surface/10 text-v2-on-surface";
+};
+---
+
+<section class="py-24" id="skills">
+  <div class="max-w-7xl mx-auto px-8">
+    <h2
+      class="text-4xl font-v2-headline font-bold text-v2-on-surface mb-16 text-center"
+    >
+      Technical Skills
+    </h2>
+    <div class="grid md:grid-cols-3 gap-8">
+      {
+        skillCategoriesV2.map((cat) => (
+          <div class="bg-v2-surface-container p-8 rounded-3xl border border-v2-outline-variant/10 hover:border-v2-primary/30 transition-colors">
+            <div class="mb-6 flex items-center gap-4">
+              <div
+                class={`w-12 h-12 rounded-xl flex items-center justify-center ${iconWrapClass(cat.accent)}`}
+              >
+                <span class="material-symbols-outlined">{cat.materialIcon}</span>
+              </div>
+              <h3 class="text-xl font-v2-headline font-bold">{cat.title}</h3>
+            </div>
+            <div class="space-y-6">
+              {cat.bars.map((bar) => (
+                <div>
+                  <div class="flex justify-between mb-2 text-sm font-v2-label uppercase tracking-widest">
+                    <span>{bar.name}</span>
+                    <span>{bar.percentage}%</span>
+                  </div>
+                  <div class="h-1 w-full bg-v2-surface-container-highest rounded-full">
+                    <div
+                      class={`h-full rounded-full ${barClass(cat.accent)}`}
+                      style={`width: ${bar.percentage}%`}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
