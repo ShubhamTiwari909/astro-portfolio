@@ -2,40 +2,51 @@
 import { contactContent } from "@data/portfolio-site";
 ---
 
-<section class="py-24" id="contact">
-  <div class="max-w-xl mx-auto px-8">
+<section class="py-12 md:py-28 lg:py-36" id="contact">
+  <div class="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-10">
     <div
-      class="bg-v2-surface-container rounded-[3rem] overflow-hidden"
+      class="bg-v2-surface-container rounded-2xl md:rounded-[3rem] overflow-hidden lg:min-h-[28rem]"
     >
-    
       <div
-        class="bg-v2-surface-container-high p-8 md:p-16 flex flex-col justify-between"
+        class="bg-v2-surface-container-high p-6 sm:p-10 md:p-16 lg:p-20 xl:p-24 flex flex-col justify-between gap-8 md:gap-16 lg:gap-20"
       >
-        <div class="space-y-6">
-          <h4 class="font-v2-headline font-bold text-xl">Contact</h4>
-          <p class="text-v2-on-surface-variant">
+        <div class="space-y-3 sm:space-y-5 md:space-y-8 lg:space-y-10">
+          <h4
+            class="font-v2-headline font-bold text-xl sm:text-3xl md:text-4xl lg:text-5xl text-v2-on-surface tracking-tight"
+          >
+            Contact
+          </h4>
+          <p
+            class="text-v2-on-surface-variant text-base sm:text-xl md:text-2xl lg:text-3xl leading-snug sm:leading-relaxed max-w-3xl"
+          >
             {contactContent.locationLine}
             <br />
             {contactContent.availabilityLine}
           </p>
-          <div class="space-y-4 pt-4">
+          <div class="space-y-2 pt-1 md:pt-4">
             <a
-              class="flex items-center gap-4 text-v2-on-surface hover:text-v2-primary transition-colors"
+              class="flex items-start sm:items-center gap-3 md:gap-5 text-v2-on-surface hover:text-v2-primary transition-colors text-base sm:text-xl md:text-2xl lg:text-3xl font-medium"
               href={`mailto:${contactContent.email}`}
             >
-              <span class="material-symbols-outlined">mail</span>
-              <span>{contactContent.email}</span>
+              <span
+                class="material-symbols-outlined shrink-0 text-2xl sm:text-3xl md:text-4xl lg:text-5xl"
+                >mail</span
+              >
+              <span class="break-all sm:break-normal leading-snug">{contactContent.email}</span>
             </a>
           </div>
         </div>
-        <div class="flex gap-8 pt-12">
+        <div class="flex gap-5 sm:gap-8 md:gap-10 lg:gap-12 pt-2 md:pt-0">
           <a
             class="text-v2-on-surface-variant hover:text-v2-primary"
             href={contactContent.socialLinks[0].href}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={contactContent.socialLinks[0].name}
-            ><span class="material-symbols-outlined text-4xl">code</span></a
+            ><span
+              class="material-symbols-outlined text-3xl sm:text-5xl md:text-6xl lg:text-7xl"
+              >code</span
+            ></a
           >
           <a
             class="text-v2-on-surface-variant hover:text-v2-secondary"
@@ -43,7 +54,10 @@ import { contactContent } from "@data/portfolio-site";
             target="_blank"
             rel="noopener noreferrer"
             aria-label={contactContent.socialLinks[2].name}
-            ><span class="material-symbols-outlined text-4xl">terminal</span></a
+            ><span
+              class="material-symbols-outlined text-3xl sm:text-5xl md:text-6xl lg:text-7xl"
+              >terminal</span
+            ></a
           >
           <a
             class="text-v2-on-surface-variant hover:text-v2-primary-fixed"
@@ -51,7 +65,10 @@ import { contactContent } from "@data/portfolio-site";
             target="_blank"
             rel="noopener noreferrer"
             aria-label={contactContent.socialLinks[1].name}
-            ><span class="material-symbols-outlined text-4xl">account_circle</span></a
+            ><span
+              class="material-symbols-outlined text-3xl sm:text-5xl md:text-6xl lg:text-7xl"
+              >account_circle</span
+            ></a
           >
         </div>
       </div>
