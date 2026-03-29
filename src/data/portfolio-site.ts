@@ -198,7 +198,7 @@ export const uiShowcaseItems = [
   { title: "E-commerce", materialIcon: "shopping_cart" },
   { title: "Landing Pages", materialIcon: "analytics" },
   { title: "Admin Panel", materialIcon: "admin_panel_settings" },
-  { title: "Portfolio", materialIcon: "portfolio" },
+  { title: "Portfolio", materialIcon: "design_services" },
   { title: "CMS Websites", materialIcon: "content_copy" },
   { title: "AI Websites", materialIcon: "ai" },
   { title: "Blogs", materialIcon: "blog" },
